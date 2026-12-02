@@ -1,6 +1,6 @@
 # 域名审计
 
-最近更新于 2026-12-02。共有 48 个去重候选，A 类 2、B 类 1、C 类 21、D 类 4、E 类 20。核心规则 2 条，扩展规则 1 条。D 类为证据不足的候选域。C 类包括已确认的共享服务及第三方静态分析提到的共享主机，具体 App 请求仍待核验。
+最近更新于 2026-12-02。共有 48 个去重候选，A 类 2、B 类 1、C 类 21、D 类 4、E 类 20。合并规则收录 A 类和 B 类的 3 条精确匹配。D 类为证据不足的候选域。C 类包括已确认的共享服务及第三方静态分析提到的共享主机，具体 App 请求仍待核验。
 
 A 为核心业务域，B 为经验证的第三方专属服务，C 为可确认的公用服务或已知关联的第三方候选，D 为证据不足的待验证域，E 为排除域。强度评估针对表内列明的事实。公开 iOS 关联声明能证实域名和 App 的用途联系，实际连接仍需设备请求记录。统计范围包括被考虑用于路由的主机及已确认的近邻、测试或共享基础设施，不包含文档站自身、HTML 命名空间、通用库示例和通配符证书名称。
 
@@ -8,7 +8,7 @@ A 为核心业务域，B 为经验证的第三方专属服务，C 为可确认�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | `pay.ethena.fi` | ethena.fi | Ethena Pay，Vercel 托管 | 官网、客服、条款、网页静态资源、iOS 邀请深链、Android App Links 和登录凭证域关联 | 高 | 否，专属主机 | 未观察请求。公开 iOS 和 Android 域关联可核验 | 是 | 否 | `DOMAIN` | 官网和域关联可核验。避开开发子域。 | [S1](Sources.md#s1) [S3](Sources.md#s3) [S6](Sources.md#s6) [S11](Sources.md#s11) | 2026-12-02 |
 | A | `wallet.ethenapay-api.co` | ethenapay-api.co | Ethena Pay，Cloudflare 边缘 | 条款和隐私跳转、iOS 共享凭证、Android App Links 和登录凭证域关联 | 高 | 否，专属主机 | 未观察请求。两种平台的公开域关联可核验 | 是 | 否 | `DOMAIN` | App Store 提供具体主机且关联文件对应。API 路径和兄弟子域用途仍待证实。 | [S2](Sources.md#s2) [S3](Sources.md#s3) [S6](Sources.md#s6) [S11](Sources.md#s11) | 2026-12-02 |
-| B | `ethenapay.onelink.me` | onelink.me | AppsFlyer，Ethena Pay 专属子域 | iOS Universal Links 与 Android App Links | 高（关联文件） | 专属主机，底层平台共享 | 未观察请求。iOS 和 Android 公开关联文件与 Ethena Pay 应用标识对应 | 否 | 是 | `DOMAIN` | 分享和邀请的专属第三方深链入口。适合可选扩展。 | [S10](Sources.md#s10) | 2026-12-02 |
+| B | `ethenapay.onelink.me` | onelink.me | AppsFlyer，Ethena Pay 专属子域 | iOS Universal Links 与 Android App Links | 高（关联文件） | 专属主机，底层平台共享 | 未观察请求。iOS 和 Android 公开关联文件与 Ethena Pay 应用标识对应 | 是 | 否 | `DOMAIN` | 分享和邀请的专属第三方深链入口。合并后随主订阅一起分流。 | [S10](Sources.md#s10) | 2026-12-02 |
 | C | `sumsub.com` | sumsub.com | Sumsub | KYC 合作方官网 | 高（合作与官网） | 是 | 待验证 | 否 | 否 | — | 官方条款的外链为服务商主页，无法确定 SDK 请求。 | [S4](Sources.md#s4) | 2026-11-28 |
 | C | `api.sumsub.com` | sumsub.com | Sumsub | 共享 KYC API | 高（服务商端点） | 是 | 待验证 | 否 | 否 | — | 通用 REST API。原生 SDK 使用的具体主机和调用方待验证。 | [S4](Sources.md#s4) [S7](Sources.md#s7) | 2026-11-28 |
 | C | `www.privy.io` | privy.io | Privy | 认证和钱包合作方官网 | 高（合作与官网） | 是 | 待验证 | 否 | 否 | — | 法律页外链，主机无租户隔离证据。 | [S4](Sources.md#s4) | 2026-11-28 |
@@ -57,7 +57,7 @@ A 为核心业务域，B 为经验证的第三方专属服务，C 为可确认�
 
 ## 匹配边界
 
-两个核心主机和 OneLink 扩展主机均使用 `DOMAIN`。OneLink 扩展仅匹配 `ethenapay.onelink.me`。
+三个主机均使用 `DOMAIN`。OneLink 条目仅匹配 `ethenapay.onelink.me`。
 
 - `DOMAIN-SUFFIX,ethena.fi` 会命中 Labs 官网和 DeFi 等业务，`DOMAIN-SUFFIX,pay.ethena.fi` 还会命中开发子域。
 - `DOMAIN-SUFFIX,ethenapay-api.co` 会把邮件子域和未知用途纳入。当前证据指向具体钱包主机。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and verify the Ethena Pay rule sets."""
+"""Build and verify the Ethena Pay rule set for each client."""
 
 import argparse
 import hashlib
@@ -12,13 +12,14 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE_SETS = (
-    (Path("rules/core.list"), (Path("Loon/EthenaPay.list"),
-                              Path("Surge/EthenaPay.list"),
-                              Path("Clash/EthenaPay.yaml"))),
-    (Path("rules/extended.list"), (Path("Optional/Loon/EthenaPay-Extended.list"),
-                                  Path("Optional/Surge/EthenaPay-Extended.list"),
-                                  Path("Optional/Clash/EthenaPay-Extended.yaml"))),
+SOURCE = Path("rules/core.list")
+LOON = Path("Loon/EthenaPay.list")
+SURGE = Path("Surge/EthenaPay.list")
+MIHOMO = Path("Clash/EthenaPay.yaml")
+LEGACY_FILES = (
+    Path("Optional/Loon/EthenaPay-Extended.list"),
+    Path("Optional/Surge/EthenaPay-Extended.list"),
+    Path("Optional/Clash/EthenaPay-Extended.yaml"),
 )
 KINDS = {"DOMAIN", "DOMAIN-SUFFIX"}
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
@@ -107,7 +108,7 @@ def check_matches(rules):
 def check_remote(base):
     require(re.fullmatch(r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/[\w./-]+", base),
             "Use a GitHub Raw base URL through the branch name or commit SHA")
-    for path in (path for _, paths in RULE_SETS for path in paths):
+    for path in (LOON, SURGE, MIHOMO, *LEGACY_FILES):
         url = f"{base}/{path.as_posix()}"
         request = Request(url, headers={"User-Agent": "ethena-pay-rules-validator", "Cache-Control": "no-cache"})
         with urlopen(request, timeout=25) as response:
@@ -119,34 +120,30 @@ def check_remote(base):
         print(f"HTTP 200 | {len(data)} bytes | SHA-256 {hashlib.sha256(data).hexdigest()} | {url}")
 
 
-def check_client_files(source_path, paths, write):
-    loon, surge, mihomo = paths
-    source = read_text(source_path)
-    rows = source.splitlines()
-    rules = parse(rows)
-    outputs = {loon: source, surge: source, mihomo: "payload:\n" + "".join(f"  - '{row}'\n" for row in rows)}
-    for path, expected in outputs.items():
-        if write:
-            (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
-            (ROOT / path).write_bytes(expected.encode("utf-8"))
-        require(read_text(path) == expected, f"{path} differs from the source. Run with --write.")
-
-    parsed = yaml.safe_load(read_text(mihomo))
-    require(isinstance(parsed, dict) and set(parsed) == {"payload"}, "Expected one top-level payload key")
-    require(parse(parsed["payload"]) == rules, "Mihomo payload differs from the source")
-    print(f"{source_path}: {len(rules)} identical Loon, Surge and Mihomo rules, UTF-8 LF and YAML passed")
-    return rows
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate the client files before checking")
     parser.add_argument("--raw-base", help="verify the published files without authentication")
     args = parser.parse_args()
 
-    core, extended = (check_client_files(source, paths, args.write) for source, paths in RULE_SETS)
-    check_matches(parse(core + extended))
-    print("Core and optional sets are disjoint")
+    source = read_text(SOURCE)
+    rows = source.splitlines()
+    rules = parse(rows)
+    check_matches(rules)
+
+    payload = "payload:\n" + "".join(f"  - '{row}'\n" for row in rows)
+    outputs = {LOON: source, SURGE: source, MIHOMO: payload}
+    for path, expected in outputs.items():
+        if args.write:
+            (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / path).write_bytes(expected.encode("utf-8"))
+        require(read_text(path) == expected, f"{path} differs from the source. Run with --write.")
+
+    parsed = yaml.safe_load(read_text(MIHOMO))
+    require(isinstance(parsed, dict) and set(parsed) == {"payload"}, "Expected one top-level payload key")
+    require(parse(parsed["payload"]) == rules, "Mihomo payload differs from the source")
+    print(f"{SOURCE}: {len(rules)} identical Loon, Surge and Mihomo rules, UTF-8 LF and YAML passed")
+
     if args.raw_base:
         check_remote(args.raw_base.rstrip("/"))
 

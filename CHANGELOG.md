@@ -2,9 +2,8 @@
 
 ## 2026-12-02
 
-- 新增 AppsFlyer 专属深链 `ethenapay.onelink.me` 的可选扩展，提供 Loon、Surge 和 Mihomo 文件。
+- 将 AppsFlyer 专属深链 `ethenapay.onelink.me` 并入现有订阅。Loon、Surge 和 Mihomo 各使用一个链接即可订阅全部 3 条规则。
 - 从 GitHub 提交追查候选主机，并独立核验 iOS 和 Android 关联文件。
-- 校验脚本现同时检查核心与扩展规则的一致性及重叠覆盖。
 - 补充官网及钱包主机的 Android 域关联证据，记录 Chainnodes 候选域与官网使用的共享资源。
 
 ## 2026-11-28
