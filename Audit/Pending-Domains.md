@@ -1,12 +1,13 @@
 # 待验证域名与功能
 
-2026-11-28 有 3 个 D 类域名。C 类另有 11 个共享或第三方主机，其 App 调用同样尚未核验。完整条目和证据见 [域名审计](Domain-Audit.md)。
+截至 2026-12-02，有 4 个 D 类域名。C 类另有 19 个共享或第三方主机，其 App 调用同样尚未核验。完整条目和证据见 [域名审计](Domain-Audit.md)。
 
 | 待验证域名 | 缺少的证据 |
 | --- | --- |
 | `ethenapay-api.co` | 需要根域的实际 App 请求或官方用途声明。现有 iOS 与条款证据指向 `wallet.ethenapay-api.co`。 |
 | `ethenapay.com` | 需要官方归属、可验证的官方跳转或实际 App 请求。 |
 | `www.ethenapay.com` | 同上，另需核验 `www` 主机的独立用途。 |
+| `ethenapay.firebasestorage.app` | 第三方称在安装包中发现此字符串。当前 DNS 返回 NXDOMAIN，缺少线上用途及请求证据。 |
 
 | 模块 | 已取得的公开证据 | 仍待验证 |
 | --- | --- | --- |

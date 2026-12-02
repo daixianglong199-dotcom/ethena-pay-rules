@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-02
+
+- 新增 AppsFlyer 专属深链 `ethenapay.onelink.me` 的可选扩展，提供 Loon、Surge 和 Mihomo 文件。
+- 从 GitHub 提交追查候选主机，并独立核验 iOS 和 Android 关联文件。
+- 校验脚本现同时检查核心与扩展规则的一致性及重叠覆盖。
+
 ## 2026-11-28
 
 - 首次发布 2 条精确主机规则，覆盖 Ethena Pay 官网及 iOS 关联域名。

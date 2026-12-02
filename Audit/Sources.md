@@ -1,6 +1,6 @@
 # 调查来源与复核方法
 
-核验日期为 2026-11-28。公开网站和 iOS 关联文件可以证实主机及用途。商店描述可证实应用标识和对外入口，业务功能描述与合作公告可证实业务关系。原生 App 的每条网络调用仍需实际请求证据。
+首轮核验日期为 2026-11-28，2026-12-02 补查 GitHub 提交及专属深链。公开网站和关联文件可以证实主机及用途。商店描述可证实应用标识和对外入口，业务功能描述与合作公告可证实业务关系。原生 App 的每条网络调用仍需实际请求证据。
 
 ## S1
 
@@ -78,6 +78,15 @@ Ether.fi Cash 为独立产品。其官方页面和 Bundle ID 只用于辨识排�
 
 已登录的 GitHub API 确认目标账号为 `daixianglong199-dotcom`。对该账号的仓库名和描述进行检索并复核账号的仓库列表，发布前未找到用途相同的仓库。本项目由官方域名证据独立构建。检索结果受公开索引、已知分支及可读取格式覆盖范围限制。
 
+## S10
+
+2026-12-02 交叉检索 GitHub 代码、仓库、议题和提交。部分代码查询遇到 HTTP 429。提交搜索与下载固定提交 Raw 补齐了可核实的记录。
+
+- `ephore/Broker-Rule` 在 11 月 25 日的 Loon 提交加入三个宽后缀，11 月 29 日的提交根据第三方安装包静态字符串分析加入 `ethenapay.onelink.me`。对应版本和当前 Loon Raw 均可读取，文件同时收录其他业务。第三方仓库的 GitHub API 未识别许可证。本项目仅使用域名作为核验线索，各客户端规则由本项目生成。[11 月 25 日 Loon 提交](https://github.com/ephore/Broker-Rule/commit/bede20921e835159aaf876da4a26b81ce25daa2b) · [11 月 29 日 Loon 提交](https://github.com/ephore/Broker-Rule/commit/2a50584478bcc8e7605e12093a465938b8301f8d) · [固定提交 Raw](https://raw.githubusercontent.com/ephore/Broker-Rule/2a50584478bcc8e7605e12093a465938b8301f8d/Loon/hk.list)
+- OneLink 主机的 iOS AASA 和 Apple CDN 缓存均返回 HTTP 200，`applinks` 包含与已有官方 AASA 相同的正式版 iOS 应用标识。Android Digital Asset Links 同样返回 HTTP 200，并声明 `app.ethenapay.co` 的 App Links 关联。Google Play 上架状态仍待独立核验。按精确域名加入可选规则，覆盖该专属深链入口。[iOS AASA](https://ethenapay.onelink.me/.well-known/apple-app-site-association) · [Apple CDN](https://app-site-association.cdn-apple.com/a/v1/ethenapay.onelink.me) · [Android 关联](https://ethenapay.onelink.me/.well-known/assetlinks.json) · [AppsFlyer OneLink 模板](https://support.appsflyer.com/hc/en-us/articles/207032246-Create-a-OneLink-template)
+- 同一静态分析报告提到第三方 RPC、跨链、浏览器、图标和 AppsFlyer 通用端点，App 调用待核验。配置字符串 `ethenapay.firebasestorage.app` 与疑似 App Group 标识 `group.app.ethenapay.co` 的本次 DNS A 查询均返回 NXDOMAIN。此轮没有原生 App 的请求记录。[Firebase DNS](https://dns.google/resolve?name=ethenapay.firebasestorage.app&type=A) · [App Group 候选 DNS](https://dns.google/resolve?name=group.app.ethenapay.co&type=A)
+- `Hoinor/quanx-rules` 的金融类混合规则引用已知 App Store 链接并按整个 `ethena.fi`、`ethenapay-api.co` 分流。Shadowrocket 的一条配置提交也采用整个钱包根域后缀，未列出其他生产主机的证据。[Quantumult X 规则 Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/rules/finance-apps.list) · [Shadowrocket 固定提交](https://github.com/hirosesuzu0619/shadowrocket-rules/commit/5b9dc09a5deef5ff0b9f51b99217951dca6578d2)
+
 ## 验证记录
 
-使用 `scripts/validate_rules.py` 验证三种格式、UTF-8 和 LF、域名、重复和重叠覆盖、YAML 解析与客户端规则一致性。离线匹配包括 6 个正向、32 个反向和 4 个后缀标签边界用例。使用独立临时配置和该规则文件，通过 Mihomo Meta v1.19.33 的 `-t` 检查。未进行 iOS 或 Android App 实测。
+使用 `scripts/validate_rules.py` 验证三种格式、UTF-8 和 LF、域名、重复和重叠覆盖、YAML 解析与客户端规则一致性。2026-12-02 的离线匹配包括 9 个正向、42 个反向和 4 个后缀标签边界用例。使用独立临时配置和两份规则文件，通过 Mihomo Meta v1.19.33 的 `-t` 检查。未进行 iOS 或 Android App 实测。
