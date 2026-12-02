@@ -1,6 +1,6 @@
 # 调查来源与复核方法
 
-首轮核验日期为 2026-11-28，2026-12-02 补查 GitHub 提交及专属深链。公开网站和关联文件可以证实主机及用途。商店描述可证实应用标识和对外入口，业务功能描述与合作公告可证实业务关系。原生 App 的每条网络调用仍需实际请求证据。
+首轮核验日期为 2026-11-28，2026-12-02 补查 GitHub 提交、专属深链和 Android 域关联。公开网站和关联文件可以证实主机及用途。商店描述可证实应用标识和对外入口，业务功能描述与合作公告可证实业务关系。原生 App 的每条网络调用仍需实际请求证据。
 
 ## S1
 
@@ -86,6 +86,15 @@ Ether.fi Cash 为独立产品。其官方页面和 Bundle ID 只用于辨识排�
 - OneLink 主机的 iOS AASA 和 Apple CDN 缓存均返回 HTTP 200，`applinks` 包含与已有官方 AASA 相同的正式版 iOS 应用标识。Android Digital Asset Links 同样返回 HTTP 200，并声明 `app.ethenapay.co` 的 App Links 关联。Google Play 上架状态仍待独立核验。按精确域名加入可选规则，覆盖该专属深链入口。[iOS AASA](https://ethenapay.onelink.me/.well-known/apple-app-site-association) · [Apple CDN](https://app-site-association.cdn-apple.com/a/v1/ethenapay.onelink.me) · [Android 关联](https://ethenapay.onelink.me/.well-known/assetlinks.json) · [AppsFlyer OneLink 模板](https://support.appsflyer.com/hc/en-us/articles/207032246-Create-a-OneLink-template)
 - 同一静态分析报告提到第三方 RPC、跨链、浏览器、图标和 AppsFlyer 通用端点，App 调用待核验。配置字符串 `ethenapay.firebasestorage.app` 与疑似 App Group 标识 `group.app.ethenapay.co` 的本次 DNS A 查询均返回 NXDOMAIN。此轮没有原生 App 的请求记录。[Firebase DNS](https://dns.google/resolve?name=ethenapay.firebasestorage.app&type=A) · [App Group 候选 DNS](https://dns.google/resolve?name=group.app.ethenapay.co&type=A)
 - `Hoinor/quanx-rules` 的金融类混合规则引用已知 App Store 链接并按整个 `ethena.fi`、`ethenapay-api.co` 分流。Shadowrocket 的一条配置提交也采用整个钱包根域后缀，未列出其他生产主机的证据。[Quantumult X 规则 Raw](https://raw.githubusercontent.com/Hoinor/quanx-rules/main/rules/finance-apps.list) · [Shadowrocket 固定提交](https://github.com/hirosesuzu0619/shadowrocket-rules/commit/5b9dc09a5deef5ff0b9f51b99217951dca6578d2)
+
+## S11
+
+2026-12-02 继续核查运行时主机线索，范围包括公开代码与提交历史、官网站点地图、应用商店、平台关联文件、DNS 与网络归档。
+
+- 直接请求官网与钱包主机的 `/.well-known/assetlinks.json`，均返回 HTTP 200 和 JSON。两处都声明 `app.ethenapay.co` 和 `com.chainnodes.ethenapay`，含 `delegate_permission/common.handle_all_urls` 和 `delegate_permission/common.get_login_creds`。这是 Android App Links 与登录凭证共享的域关联证据。两种包名在所测七个 Google Play 商店页面均返回 404，上架状态仍待核验。[官网 Android 关联](https://pay.ethena.fi/.well-known/assetlinks.json) · [钱包 Android 关联](https://wallet.ethenapay-api.co/.well-known/assetlinks.json) · [Android Credential Manager 说明](https://developer.android.com/identity/credential-manager/prerequisites)
+- Chainnodes 名称出现在上述包标识和第三方静态分析中。`wallet.chainnodes.dev` 的公共 A 查询有应答，HTTPS 握手在本次环境未完成，Apple 关联缓存返回 404。Chainnodes 的公开 RPC 文档及其官网所链 GitHub 组织未提供该主机与 Ethena Pay 生产流量的对应证据。候选仍需客户端请求或明确的官方端点说明。[候选域 DNS](https://dns.google/resolve?name=wallet.chainnodes.dev&type=A) · [Chainnodes 文档](https://www.chainnodes.org/docs) · [Chainnodes GitHub](https://github.com/chainnodesorg)
+- 读取官方网站地图中的 23 个页面和它们加载的 18 个独立同源脚本，均返回 HTTP 200。活动页链接到 `form.typeform.com` 上的表单，博客引用 `storage.ghost.io` 上的图片。这两处用途都可由公开页面核验，两个主机均由多个租户共享。官方 Passkey 帮助页面未提供独立认证主机。[网站地图](https://pay.ethena.fi/sitemap.xml) · [活动条款](https://pay.ethena.fi/promotions) · [博客图片所在页面](https://pay.ethena.fi/blog/earn-launch) · [Passkey 帮助](https://pay.ethena.fi/help/enable-passkey)
+- 复查 Broker-Rule 的 Loon、Clash 文件及相关提交，另核对 EthenaDAT 的公开研究和历史官网索引。前者提供已收录的 OneLink 线索，后者是链上指标研究。crt.sh、Cert Spotter 和可读取的归档索引没有发现新的专属主机。urlscan 的限定域查询返回 0 条，Common Crawl 的部分查询返回 HTTP 503。此轮未取得原生 App 请求主机的新证据。[Broker-Rule 当前 Loon 文件](https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/hk.list) · [EthenaDAT 研究来源](https://github.com/QorbQuant/EthenaDAT/tree/main/research/avalanche-usde-ethenapay-2026-10-11) · [钱包域 CT](https://crt.sh/?q=%25.ethenapay-api.co) · [urlscan 检索](https://urlscan.io/search/#domain%3Awallet.ethenapay-api.co)
 
 ## 验证记录
 

@@ -65,8 +65,8 @@ rules:
 
 ## 覆盖范围与调查依据
 
-- `pay.ethena.fi` 是 Ethena Pay 官方网站，承载公开的支持、FAQ、条款、同主机静态资源，以及 iOS 邀请深链的关联声明。开发子域由精确匹配排除。[官网](https://pay.ethena.fi/) · [支持](https://pay.ethena.fi/support) · [Apple 关联文件](https://pay.ethena.fi/.well-known/apple-app-site-association)
-- `wallet.ethenapay-api.co` 是 App Store 列出的条款与隐私入口，两条路径实测重定向至官方站。该主机的 `webcredentials` 声明包含正式版 iOS Bundle ID，提供共享凭证与 Passkey 域关联的证据。实际登录与钱包 API 请求仍待验证。[App Store](https://apps.apple.com/us/app/ethena-pay/id6763149705) · [Apple 关联文件](https://wallet.ethenapay-api.co/.well-known/apple-app-site-association)
+- `pay.ethena.fi` 是 Ethena Pay 官方网站，承载公开的支持、FAQ、条款、同主机静态资源，也声明了 iOS 邀请深链及 Android App Links 和登录凭证关联。开发子域由精确匹配排除。[官网](https://pay.ethena.fi/) · [支持](https://pay.ethena.fi/support) · [Apple 关联文件](https://pay.ethena.fi/.well-known/apple-app-site-association) · [Android 关联文件](https://pay.ethena.fi/.well-known/assetlinks.json)
+- `wallet.ethenapay-api.co` 是 App Store 列出的条款与隐私入口，两条路径实测重定向至官方站。该主机声明 iOS `webcredentials`，以及 Android App Links 和登录凭证关联。实际登录与钱包 API 请求仍待验证。[App Store](https://apps.apple.com/us/app/ethena-pay/id6763149705) · [Apple 关联文件](https://wallet.ethenapay-api.co/.well-known/apple-app-site-association) · [Android 关联文件](https://wallet.ethenapay-api.co/.well-known/assetlinks.json)
 - `ethenapay.onelink.me` 是 Ethena Pay 在 AppsFlyer OneLink 的专属深链主机。公开 iOS 关联文件列出正式版 App，Android 关联文件也列出对应包名。此项归入可选扩展。[iOS 关联文件](https://ethenapay.onelink.me/.well-known/apple-app-site-association) · [Android 关联文件](https://ethenapay.onelink.me/.well-known/assetlinks.json)
 - 调查覆盖公开规则仓库和提交历史、Ethena 官方网站与代码仓库、支持及法律文件、应用商店、官网公开脚本、DNS/CNAME 和证书透明度。GitHub 上找到了多个混合规则集，并从提交记录发现 OneLink 线索。根据公开关联文件单独验证域名。规则、脚本与文档为本项目独立编写，采用 [MIT 许可证](LICENSE)。[域名审计](Audit/Domain-Audit.md) · [候选来源和 GitHub 检索](Audit/Sources.md)
 - 暂未确认 App 冷启动、登录和会话、账户和余额、收益、卡片管理与交易、推送、充值提现和转账、RPC、汇率行情、配置更新、KYC 和 App 内客服所调用的主机。部分第三方合作已由官方披露。App 实测和覆盖率仍待请求记录验证。[待验证事项](Audit/Pending-Domains.md)

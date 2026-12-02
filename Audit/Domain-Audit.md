@@ -1,13 +1,13 @@
 # 域名审计
 
-最近更新于 2026-12-02。共有 46 个去重候选，A 类 2、B 类 1、C 类 19、D 类 4、E 类 20。核心规则 2 条，扩展规则 1 条。D 类为证据不足的候选域。C 类包括已确认的共享服务及第三方静态分析提到的共享主机，具体 App 请求仍待核验。
+最近更新于 2026-12-02。共有 48 个去重候选，A 类 2、B 类 1、C 类 21、D 类 4、E 类 20。核心规则 2 条，扩展规则 1 条。D 类为证据不足的候选域。C 类包括已确认的共享服务及第三方静态分析提到的共享主机，具体 App 请求仍待核验。
 
 A 为核心业务域，B 为经验证的第三方专属服务，C 为可确认的公用服务或已知关联的第三方候选，D 为证据不足的待验证域，E 为排除域。强度评估针对表内列明的事实。公开 iOS 关联声明能证实域名和 App 的用途联系，实际连接仍需设备请求记录。统计范围包括被考虑用于路由的主机及已确认的近邻、测试或共享基础设施，不包含文档站自身、HTML 命名空间、通用库示例和通配符证书名称。
 
 | 类别 | 完整域名 | 可注册主域 | 服务商 | 用途 | 证据强度 | 共享 | App 实际调用 | 核心 | 扩展 | 匹配方式 | 判定理由 | 证据 | 核验日期 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | `pay.ethena.fi` | ethena.fi | Ethena Pay，Vercel 托管 | 官网、客服、FAQ、条款、网页静态资源、iOS 邀请深链 | 高 | 否，专属主机 | 未观察请求。公开 `applinks` 与 iOS 应用标识对应 | 是 | 否 | `DOMAIN` | 官网与 iOS 邀请关联均可核验。避开开发子域。 | [S1](Sources.md#s1) [S3](Sources.md#s3) [S6](Sources.md#s6) | 2026-11-28 |
-| A | `wallet.ethenapay-api.co` | ethenapay-api.co | Ethena Pay，Cloudflare 边缘 | 条款和隐私跳转、iOS 共享凭证及 Passkey 域关联 | 高 | 否，专属主机 | 未观察请求。公开 `webcredentials` 与 iOS 应用标识对应 | 是 | 否 | `DOMAIN` | App Store 提供具体主机且关联文件对应。API 路径和兄弟子域用途仍待证实。 | [S2](Sources.md#s2) [S3](Sources.md#s3) [S6](Sources.md#s6) | 2026-11-28 |
+| A | `pay.ethena.fi` | ethena.fi | Ethena Pay，Vercel 托管 | 官网、客服、条款、网页静态资源、iOS 邀请深链、Android App Links 和登录凭证域关联 | 高 | 否，专属主机 | 未观察请求。公开 iOS 和 Android 域关联可核验 | 是 | 否 | `DOMAIN` | 官网和域关联可核验。避开开发子域。 | [S1](Sources.md#s1) [S3](Sources.md#s3) [S6](Sources.md#s6) [S11](Sources.md#s11) | 2026-12-02 |
+| A | `wallet.ethenapay-api.co` | ethenapay-api.co | Ethena Pay，Cloudflare 边缘 | 条款和隐私跳转、iOS 共享凭证、Android App Links 和登录凭证域关联 | 高 | 否，专属主机 | 未观察请求。两种平台的公开域关联可核验 | 是 | 否 | `DOMAIN` | App Store 提供具体主机且关联文件对应。API 路径和兄弟子域用途仍待证实。 | [S2](Sources.md#s2) [S3](Sources.md#s3) [S6](Sources.md#s6) [S11](Sources.md#s11) | 2026-12-02 |
 | B | `ethenapay.onelink.me` | onelink.me | AppsFlyer，Ethena Pay 专属子域 | iOS Universal Links 与 Android App Links | 高（关联文件） | 专属主机，底层平台共享 | 未观察请求。iOS 和 Android 公开关联文件与 Ethena Pay 应用标识对应 | 否 | 是 | `DOMAIN` | 分享和邀请的专属第三方深链入口。适合可选扩展。 | [S10](Sources.md#s10) | 2026-12-02 |
 | C | `sumsub.com` | sumsub.com | Sumsub | KYC 合作方官网 | 高（合作与官网） | 是 | 待验证 | 否 | 否 | — | 官方条款的外链为服务商主页，无法确定 SDK 请求。 | [S4](Sources.md#s4) | 2026-11-28 |
 | C | `api.sumsub.com` | sumsub.com | Sumsub | 共享 KYC API | 高（服务商端点） | 是 | 待验证 | 否 | 否 | — | 通用 REST API。原生 SDK 使用的具体主机和调用方待验证。 | [S4](Sources.md#s4) [S7](Sources.md#s7) | 2026-11-28 |
@@ -20,7 +20,7 @@ A 为核心业务域，B 为经验证的第三方专属服务，C 为可确认�
 | C | `o4505468958670848.ingest.sentry.io` | sentry.io | Sentry | 官网错误上报 | 中（公开脚本） | 第三方组织级，专属未证实 | 待验证 | 否 | 否 | — | 网页 bundle 见组织接收主机。未确定仅服务于 Pay 或用于移动端核心业务。 | [S5](Sources.md#s5) | 2026-11-28 |
 | C | `docs.upshift.finance` | upshift.finance | Upshift | Earn+ 外部管理方文档 | 高（官方外链） | 是 | 待验证 | 否 | 否 | — | 官网 FAQ 外链可核验，收益数据接口和网络调用方待验证。 | [S4](Sources.md#s4) | 2026-11-28 |
 | C | `www.steakhouse.financial` | steakhouse.financial | Steakhouse Financial | Earn+ 外部管理方官网 | 高（官方外链） | 是 | 待验证 | 否 | 否 | — | 官网 FAQ 外链可核验，收益数据接口和网络调用方待验证。 | [S4](Sources.md#s4) | 2026-11-28 |
-| C | `wallet.chainnodes.dev` | chainnodes.dev | Chainnodes（第三方报告） | RPC 候选 | 低（第三方静态分析） | 可能共享 | 待验证 | 否 | 否 | — | 公开提交仅报告安装包字符串，未证实请求或专属租户。 | [S10](Sources.md#s10) | 2026-12-02 |
+| C | `wallet.chainnodes.dev` | chainnodes.dev | Chainnodes（第三方报告） | RPC 候选 | 低（第三方静态分析、DNS） | 可能共享 | 待验证 | 否 | 否 | — | Android 关联声明提供了一个 Chainnodes 命名的包标识。该主机可解析，但其 TLS 请求未完成，仍待确认请求关系和租户归属。 | [S10](Sources.md#s10) [S11](Sources.md#s11) | 2026-12-02 |
 | C | `relay.link` | relay.link | Relay（第三方报告） | 跨链服务候选 | 低（第三方静态分析） | 是 | 待验证 | 否 | 否 | — | 静态字符串不足以判定调用阶段或必要性。 | [S10](Sources.md#s10) | 2026-12-02 |
 | C | `assets.relay.link` | relay.link | Relay（第三方报告） | 跨链服务资产候选 | 低（第三方静态分析） | 是 | 待验证 | 否 | 否 | — | 第三方资源主机，缺乏请求与租户证据。 | [S10](Sources.md#s10) | 2026-12-02 |
 | C | `layerzeroscan.com` | layerzeroscan.com | LayerZero Scan（第三方报告） | 跨链浏览器候选 | 低（第三方静态分析） | 是 | 待验证 | 否 | 否 | — | 公共浏览器，缺乏 App 请求证据。 | [S10](Sources.md#s10) | 2026-12-02 |
@@ -28,6 +28,8 @@ A 为核心业务域，B 为经验证的第三方专属服务，C 为可确认�
 | C | `eth.llamarpc.com` | llamarpc.com | LlamaRPC（第三方报告） | Ethereum 公共 RPC 候选 | 低（第三方静态分析） | 是 | 待验证 | 否 | 否 | — | 公共 RPC，未证实 App 实际选用。 | [S10](Sources.md#s10) | 2026-12-02 |
 | C | `coin-images.coingecko.com` | coingecko.com | CoinGecko | 币种图标候选 | 低（第三方静态分析） | 是 | 待验证 | 否 | 否 | — | 共享图像资源，缺乏 App 调用证据。 | [S10](Sources.md#s10) | 2026-12-02 |
 | C | `whappsflyer.com` | whappsflyer.com | AppsFlyer（第三方报告） | SDK 公共端点候选 | 低（第三方静态分析） | 是 | 待验证 | 否 | 否 | — | 安装包字符串线索。专属 OneLink 主机已单独核验。 | [S10](Sources.md#s10) | 2026-12-02 |
+| C | `form.typeform.com` | typeform.com | Typeform | 官网活动报名表单 | 高（官方活动页链接） | 是 | 待验证 | 否 | 否 | — | 官网链接指向共享表单主机上的具体路径。分流该主机也会覆盖其他 Typeform 客户的表单。 | [S11](Sources.md#s11) | 2026-12-02 |
+| C | `storage.ghost.io` | ghost.io | Ghost | 官网博客图片 | 高（官方 HTML） | 是 | 待验证 | 否 | 否 | — | 官方博客的图片位于共享资源主机。未见原生钱包业务依赖证据。 | [S11](Sources.md#s11) | 2026-12-02 |
 | D | `ethenapay-api.co` | ethenapay-api.co | 包含 Ethena Pay 已确认子域 | API 命名空间根 | 中（DNS、CT、已确认子域） | 未知 | 待验证 | 否 | 否 | 待证后逐主机 `DOMAIN` | 根路径 404，存在通配证书与邮件基础设施子域。现有证据只支持特定主机。 | [S3](Sources.md#s3) [S6](Sources.md#s6) | 2026-11-28 |
 | D | `ethenapay.com` | ethenapay.com | 未确认 | 名称相似的候选网站 | 低（DNS、CT 和第三方提及） | 未知 | 待验证 | 否 | 否 | 待证后 `DOMAIN` | 根路径脚本指向 `/lander`，跟进请求 403，未观察到跳往官方站。 | [S6](Sources.md#s6) | 2026-11-28 |
 | D | `www.ethenapay.com` | ethenapay.com | 未确认 | 名称相似的候选网站 | 低（DNS、CT 和网页） | 未知 | 待验证 | 否 | 否 | 待证后 `DOMAIN` | 与根域相同的站内 `/lander` 跳转，缺乏官方归属证据。 | [S6](Sources.md#s6) | 2026-11-28 |

@@ -11,4 +11,4 @@
 | DNS 别名、共享托管预览、企业后台、系统推送 | `33fda6806b33f189.vercel-dns-012.com`、`vercel.live`、`app.iron.xyz`、`api.push.apple.com` | 4 |
 | Ether.fi Cash | `ether.fi` | 1 |
 
-另有 19 个 C 类共享或第三方候选。当前缺乏将这些共享主机纳入扩展的实际请求和必要性证据。
+另有 21 个 C 类共享或第三方候选。当前缺乏将这些共享主机纳入扩展的实际请求和必要性证据。
